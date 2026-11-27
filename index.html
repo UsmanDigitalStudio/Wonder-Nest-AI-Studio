@@ -7,22 +7,22 @@
 <title>WonderNest AI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101827;color:#f4f7fb}
+body{margin:0;background:#101827;color:#f4f7fb;font-family:Arial,sans-serif}
 header{padding:25px 7%;background:#17243a;border-bottom:1px solid #34445e}
-header h1{margin:0;color:#8ed8ff;font-size:28px}
-header p{color:#b8c6d9;margin-bottom:0}
+header h1{margin:0;color:#8ed8ff}
+header p,.muted{color:#b8c6d9;line-height:1.6}
 main{max-width:1100px;margin:30px auto;padding:0 20px}
 h2{color:#8ed8ff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#1b2940;padding:22px;border:1px solid #34445e;border-radius:14px}
-.card h3{margin-top:0;color:#fff}
-.muted{color:#b8c6d9;line-height:1.6}
-.status{color:#ffd37a;font-weight:bold}
-button{background:#2389c9;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15px}
+.card{background:#1b2940;padding:22px;border:1px solid #34445e;border-radius:14px;margin-bottom:16px}
+.card h3{margin-top:0}
+label{display:block;margin-top:14px;color:#d9e5f4}
+input,textarea,select{width:100%;padding:13px;margin-top:8px;background:#101827;color:white;border:1px solid #52647c;border-radius:8px;font-size:15px}
+textarea{min-height:120px;resize:vertical}
+button{background:#2389c9;color:white;border:0;border-radius:8px;padding:13px 20px;cursor:pointer;font-size:15px;margin-top:16px}
 button:hover{background:#1474ad}
-input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;background:#101827;color:white;border:1px solid #52647c;border-radius:8px}
-textarea{min-height:100px;resize:vertical}
-label{color:#d9e5f4}
+.output{background:#101827;border:1px solid #52647c;padding:18px;border-radius:10px;white-space:pre-wrap;line-height:1.7;margin-top:18px}
+.status{color:#ffd37a;font-weight:bold}
 footer{text-align:center;padding:30px;color:#91a4bc}
 </style>
 </head>
@@ -34,76 +34,117 @@ footer{text-align:center;padding:30px;color:#91a4bc}
 
 <main>
 <h2>Welcome to Your Studio</h2>
-<p class="muted">Create magical stories, plan videos, and organize your YouTube production workflow.</p>
+<p class="muted">Create magical stories for children around the world.</p>
 
 <div class="grid">
 <div class="card">
-<h3>🎬 Video Production</h3>
-<p class="muted">Plan and organize your next animated story.</p>
-<p class="status">● Setup Pending</p>
+<h3>🎬 Full Videos</h3>
+<p class="muted">Target: 2 videos every week</p>
+<p class="status">Production planned</p>
 </div>
 <div class="card">
-<h3>📱 Shorts Production</h3>
-<p class="muted">Prepare daily short-form story ideas.</p>
-<p class="status">● Setup Pending</p>
+<h3>📱 YouTube Shorts</h3>
+<p class="muted">Target: 1 Short every day</p>
+<p class="status">Production planned</p>
 </div>
 <div class="card">
-<h3>📅 Publishing Schedule</h3>
-<p class="muted">Target: 2 full videos per week and 1 Short every day.</p>
-<p class="status">● Not Connected</p>
-</div>
-<div class="card">
-<h3>🐻 Character Library</h3>
-<p class="muted">Fox, Rabbit and Little Bear are your main story characters.</p>
-<p class="status">● Character Plan Ready</p>
+<h3>🐾 Character Library</h3>
+<p class="muted">Fox, Rabbit and Little Bear</p>
+<p class="status">Character profiles ready</p>
 </div>
 </div>
 
-<h2 style="margin-top:35px">Create a New Story</h2>
+<h2>✨ AI Story Generator</h2>
 <div class="card">
-<label for="story">Story Title</label>
-<input id="story" placeholder="Enter your story title">
+<p class="muted">Write your instructions in Urdu or English. This prototype creates a sample preview; live AI generation will be connected later.</p>
 
-<label for="type">Video Type</label>
-<select id="type">
-<option>Full Story Video</option>
-<option>YouTube Short</option>
+<label>Story Command (Urdu or English)</label>
+<textarea id="idea" placeholder="مثال: لومڑی، خرگوش اور ریچھ جنگل میں ایک پراسرار دروازہ تلاش کرتے ہیں۔"></textarea>
+
+<label>Story Type</label>
+<select id="genre">
+<option>Adventure + Comedy + Moral Story</option>
+<option>Funny Animal Story</option>
+<option>Magical Adventure</option>
+<option>Friendship Story</option>
+<option>Bedtime Story</option>
 </select>
 
-<label for="idea">Story Idea or Instructions</label>
-<textarea id="idea" placeholder="Describe your story idea..."></textarea>
+<label>Video Format</label>
+<select id="format">
+<option>Full Video (6–10 Minutes)</option>
+<option>YouTube Short (Under 60 Seconds)</option>
+</select>
 
-<button onclick="makePlan()">Create Story Plan</button>
-<p id="result" class="muted"></p>
+<label>Target Audience</label>
+<select id="age">
+<option>Children aged 2–8</option>
+<option>Children aged 4–8</option>
+<option>Children aged 6–10</option>
+</select>
+
+<button onclick="generateStory()">Create Story Preview</button>
+
+<div id="output" class="output" style="display:none"></div>
 </div>
 
-<h2 style="margin-top:35px">Production Workflow</h2>
+<h2>🐻 Permanent Characters</h2>
+<div class="grid">
 <div class="card">
-<p>1. Story and Script</p>
+<h3>🦊 Fox</h3>
+<p class="muted">Orange fluffy fur, cream muzzle and chest, amber-brown eyes, emerald-green scarf. Clever, curious and playful.</p>
+</div>
+<div class="card">
+<h3>🐰 Rabbit</h3>
+<p class="muted">Soft white fur, long upright ears with pink inner ears, large blue eyes and lavender-blue vest. Brave, kind and thoughtful.</p>
+</div>
+<div class="card">
+<h3>🐻 Little Bear</h3>
+<p class="muted">Chocolate-brown fur, cream muzzle, round ears, hazel eyes and a small red backpack. Funny, innocent and lovable.</p>
+</div>
+</div>
+
+<h2>⚙️ Production Workflow</h2>
+<div class="card">
+<p>1. Story and English Script</p>
 <p>2. Scene Planning and Character Design</p>
-<p>3. Images and Animation</p>
-<p>4. Voiceover and Sound</p>
+<p>3. Image and Animation Generation</p>
+<p>4. American English Voiceover</p>
 <p>5. Video Editing and Thumbnail</p>
 <p>6. YouTube Upload and Scheduling</p>
-<p class="status">Automation: Not Connected Yet</p>
+<p class="status">Live AI Connection: Not Connected Yet</p>
 </div>
 </main>
 
-<footer>
-WonderNest AI Studio | Built for WonderNest Kids
-</footer>
+<footer>WonderNest AI Studio | Built for WonderNest Kids</footer>
 
 <script>
-function makePlan(){
- const title=document.getElementById('story').value.trim();
- const type=document.getElementById('type').value;
+function generateStory(){
  const idea=document.getElementById('idea').value.trim();
- const result=document.getElementById('result');
- if(!title || !idea){
-  result.textContent='Please enter a story title and story idea.';
+ const genre=document.getElementById('genre').value;
+ const format=document.getElementById('format').value;
+ const age=document.getElementById('age').value;
+ const output=document.getElementById('output');
+
+ if(!idea){
+  alert('Please enter your story command first.');
   return;
  }
- result.textContent='Your story brief is ready: '+title+' ('+type+'). This is a local preview only. AI generation and YouTube publishing are not connected yet.';
+
+ output.style.display='block';
+ output.textContent=
+ 'STORY BRIEF PREVIEW\n\n'+
+ 'Your command: '+idea+'\n\n'+
+ 'Story type: '+genre+'\n'+
+ 'Video format: '+format+'\n'+
+ 'Audience: '+age+'\n\n'+
+ 'MAIN CHARACTERS\n'+
+ 'Fox: Clever, curious and playful.\n'+
+ 'Rabbit: Brave, kind and thoughtful.\n'+
+ 'Little Bear: Funny, innocent and lovable.\n\n'+
+ 'NEXT PRODUCTION STEP\n'+
+ 'Your story brief has been prepared. Connect a secure AI service to generate the full English story, dialogue, narration and scene prompts.\n\n'+
+ 'DEMO MODE: This is a local preview, not a live AI-generated script.';
 }
 </script>
 </body>
